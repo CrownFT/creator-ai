@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<link rel="manifest" href="manifest.json">
+  <title>Creator AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.red{color:#ff3939}
+main{padding:0 16px}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:27px}
+.muted{color:#aaa;font-size:13px;line-height:1.5}
+.card{background:#1d1d26;border-radius:15px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#1d1d26;padding:16px;border-radius:14px}
+.stat small{color:#aaa}
+.stat strong{display:block;font-size:24px;margin-top:10px}
+button{cursor:pointer}
+.primary{width:100%;background:#ff3838;color:white;border:0;padding:15px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:10px}
+.secondary{background:#30303a;color:white;border:1px solid #555;padding:12px;border-radius:10px}
+input{width:100%;padding:13px;background:#292933;border:1px solid #444;color:white;border-radius:10px;margin:10px 0}
+textarea{width:100%;min-height:130px;background:#15151c;color:white;border:1px solid #444;border-radius:10px;padding:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1b1b22;display:flex;justify-content:space-around;padding:12px 2px}
+nav button{background:none;border:0;color:#aaa;font-size:11px}
+nav button.active{color:#ff4545}
+nav span{display:block;font-size:20px;margin-bottom:4px}
+h2{font-size:18px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">CREATOR <span class="red">AI</span></div>
+<div>👤</div>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+<p class="muted">YOUTUBE CREATOR ASSISTANT</p>
+<h1>Your Dashboard</h1>
+<div class="grid">
+<div class="stat"><small>Total Views</small><strong>—</strong></div>
+<div class="stat"><small>Subscribers</small><strong>—</strong></div>
+<div class="stat"><small>Watch Time</small><strong>—</strong></div>
+<div class="stat"><small>Total Videos</small><strong>—</strong></div>
+</div>
+<div class="card">
+<h2>Channel Analysis</h2>
+<p class="muted">Connect your YouTube channel to analyse real performance.</p>
+<button class="primary" onclick="makeReport()">⚡ GENERATE REPORT</button>
+</div>
+<h2>Creator Tools</h2>
+<div class="card" onclick="showPage('analytics')">📊 Analytics <p class="muted">Channel performance</p></div>
+<div class="card" onclick="showPage('thumbnail')">🖼️ Thumbnail Lab <p class="muted">Review your thumbnails</p></div>
+<div class="card" onclick="showPage('ideas')">💡 AI Suggestions <p class="muted">Video ideas and improvements</p></div>
+</section>
+
+<section id="analytics" class="page">
+<h1>Analytics</h1>
+<div class="card">
+<h2>Channel Data</h2>
+<p class="muted">YouTube account not connected yet. Real statistics will appear here after authorization.</p>
+<button class="primary" onclick="showPage('settings')">CONNECT YOUTUBE</button>
+</div>
+<div class="card"><b>Views</b><p class="muted">Waiting for channel data</p></div>
+<div class="card"><b>CTR & Impressions</b><p class="muted">Waiting for channel data</p></div>
+<div class="card"><b>Audience Retention</b><p class="muted">Waiting for channel data</p></div>
+</section>
+
+<section id="reportPage" class="page">
+<h1>Reports</h1>
+<div class="card">
+<p class="muted">Generate a report from your connected channel data.</p>
+<button class="primary" onclick="makeReport()">GENERATE REPORT</button>
+<h2>Your Report</h2>
+<textarea id="report" readonly placeholder="Your report will appear here..."></textarea>
+<button class="primary" onclick="copyReport()">📋 COPY REPORT</button>
+</div>
+</section>
+
+<section id="thumbnail" class="page">
+<h1>Thumbnail Lab</h1>
+<div class="card">
+<p class="muted">Choose a thumbnail image to preview it.</p>
+<input type="file" id="thumbFile" accept="image/*" onchange="previewThumb(event)">
+<img id="thumbPreview" style="width:100%;border-radius:12px;display:none">
+<p class="muted" id="thumbMessage">Image preview only. AI analysis will be added later.</p>
+</div>
+</section>
+
+<section id="ideas" class="page">
+<h1>AI Suggestions</h1>
+<div class="card">
+<h2>Content Improvement</h2>
+<p class="muted">Connect your channel and provide video data to receive relevant recommendations.</p>
+</div>
+<div class="card">
+<h2>Video Ideas</h2>
+<p class="muted">Your next video ideas will be based on your channel niche and performance data.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h1>Settings</h1>
+<div class="card">
+<h2>YouTube Connection</h2>
+<p class="muted">Status: Not connected</p>
+<button class="primary" onclick="alert('YouTube authorization will be added in a later step.')">CONNECT ACCOUNT</button>
+</div>
+<div class="card">
+<h2>About Creator AI</h2>
+<p class="muted">Your personal YouTube channel assistant.</p>
+</div>
+</section>
+
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
+<button onclick="showPage('analytics',this)"><span>📊</span>Analytics</button>
+<button onclick="showPage('reportPage',this)"><span>📄</span>Reports</button>
+<button onclick="showPage('settings',this)"><span>⚙️</span>Settings</button>
+</nav>
+
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else{
+const buttons=document.querySelectorAll('nav button');
+if(id==='home')buttons[0].classList.add('active');
+if(id==='analytics')buttons[1].classList.add('active');
+if(id==='reportPage')buttons[2].classList.add('active');
+if(id==='settings')buttons[3].classList.add('active');
+}
+window.scrollTo(0,0);
+}
+function makeReport(){
+const r=`CREATOR AI - CHANNEL REPORT
+
+Channel status: NOT CONNECTED
+Data status: No live YouTube analytics available.
+
+Available analysis:
+- Views: Not available
+- Subscribers: Not available
+- Watch time: Not available
+- CTR: Not available
+- Audience retention: Not available
+
+NEXT STEPS:
+1. Connect your YouTube account.
+2. Import channel analytics.
+3. Analyse individual videos.
+4. Review titles and thumbnails.
+
+NOTE: This is a connection-status report, not a real performance analysis.`;
+document.getElementById('report').value=r;
+showPage('reportPage');
+}
+async function copyReport(){
+const text=document.getElementById('report').value;
+if(!text){alert('First generate a report.');return;}
+try{
+await navigator.clipboard.writeText(text);
+alert('Report copied successfully!');
+}catch(e){
+const box=document.getElementById('report');
+box.select();
+alert('Select and copy the report manually.');
+}
+}
+function previewThumb(event){
+const file=event.target.files[0];
+if(!file)return;
+const url=URL.createObjectURL(file);
+const img=document.getElementById('thumbPreview');
+img.src=url;
+img.style.display='block';
+document.getElementById('thumbMessage').innerText='Preview loaded. Automated thumbnail analysis is not connected yet.';
+}
+</script>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Creator AI offline support ready"))
+      .catch(error => console.log("Service Worker error:", error));
+  });
+}
+</script>
+
+</body>
+</html>
